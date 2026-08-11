@@ -2,14 +2,15 @@
 import Movement from '../Movement.astro';
 import Quote from '../Quote.astro';
 import Artwork from '../Artwork.astro';
+import SectionIntro from '../SectionIntro.astro';
+
+const id = 'duties';
 ---
 
-<section id="duties" aria-labelledby="duties-title">
-  <Movement>
-    <p class="section-label"><a href="#top">The Fourth Commandment &middot; back to top</a></p>
-    <h2 id="duties-title">Duties of Children and Parents</h2>
+<section id={id} aria-labelledby={`${id}-title`}>
+  <SectionIntro id={id} title="Duties of Children and Parents">
     <p class="framing">Honor flows both ways: what children owe their parents, and what parents owe their children.</p>
-  </Movement>
+  </SectionIntro>
 
   <Movement>
     <h3>Honor your father and your mother</h3>

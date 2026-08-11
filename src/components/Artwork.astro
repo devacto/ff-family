@@ -15,7 +15,7 @@ const { title, image, alt, artist, year, museum } = entry.data;
 ---
 
 <figure class="artwork">
-  <Image src={image} alt={alt} loading="eager" width={2560} widths={[960, 1600, 2560]} sizes="100vw" quality={75} />
+  <Image src={image} alt={alt} loading="eager" fit="inside" width={2560} widths={[960, 1600, 2560]} sizes="100vw" quality={75} />
   <figcaption>
     {artist && <span>{artist}, </span>}<cite>{title}</cite>{year && <span>, {year}</span>}{museum && <span> &middot; {museum}</span>}
   </figcaption>

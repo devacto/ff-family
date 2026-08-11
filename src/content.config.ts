@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Every doctrinal claim on the page is carried by an entry here (R2, R9).
+// Every doctrinal claim on the page is carried by an entry here.
 // `text` is the verbatim official English text — quoted, never paraphrased.
 // `url` links the original document online when one exists.
 const quotes = defineCollection({
@@ -14,10 +14,10 @@ const quotes = defineCollection({
   }),
 });
 
-// One entry per artwork (KTD4). `alt` describes the painted scene for
+// One entry per artwork. `alt` describes the painted scene for
 // screen readers — distinct from the visible attribution caption.
 // Classic paintings must carry full attribution and a license note;
-// a generated image (R11 fallback) records its generator instead.
+// a generated fallback image records its generator instead.
 const art = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/art' }),
   schema: ({ image }) =>

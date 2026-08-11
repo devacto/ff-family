@@ -2,14 +2,15 @@
 import Movement from '../Movement.astro';
 import Quote from '../Quote.astro';
 import Artwork from '../Artwork.astro';
+import SectionIntro from '../SectionIntro.astro';
+
+const id = 'sacraments';
 ---
 
-<section id="sacraments" aria-labelledby="sacraments-title">
-  <Movement>
-    <p class="section-label"><a href="#top">The Fourth Commandment &middot; back to top</a></p>
-    <h2 id="sacraments-title">Where the Family Draws Its Strength</h2>
+<section id={id} aria-labelledby={`${id}-title`}>
+  <SectionIntro id={id} title="Where the Family Draws Its Strength">
     <p class="framing">Nothing the commandment asks is carried alone. The love that holds a home together is God&rsquo;s own &mdash; given to the family, concretely, in the sacraments.</p>
-  </Movement>
+  </SectionIntro>
 
   <Movement>
     <h3>Reconciliation</h3>

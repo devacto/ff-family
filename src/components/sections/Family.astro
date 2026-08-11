@@ -2,14 +2,15 @@
 import Movement from '../Movement.astro';
 import Quote from '../Quote.astro';
 import Artwork from '../Artwork.astro';
+import SectionIntro from '../SectionIntro.astro';
+
+const id = 'family';
 ---
 
-<section id="family" aria-labelledby="family-title">
-  <Movement>
-    <p class="section-label"><a href="#top">The Fourth Commandment &middot; back to top</a></p>
-    <h2 id="family-title">What the Family Is</h2>
+<section id={id} aria-labelledby={`${id}-title`}>
+  <SectionIntro id={id} title="What the Family Is">
     <p class="framing">What God made the family to be &mdash; for the spouses, for the children, for the world.</p>
-  </Movement>
+  </SectionIntro>
 
   <Movement>
     <Quote id="ccc-2207" />

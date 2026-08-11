@@ -2,14 +2,15 @@
 import Movement from '../Movement.astro';
 import Quote from '../Quote.astro';
 import Artwork from '../Artwork.astro';
+import SectionIntro from '../SectionIntro.astro';
+
+const id = 'church-society';
 ---
 
-<section id="church-society" aria-labelledby="church-society-title">
-  <Movement>
-    <p class="section-label"><a href="#top">The Fourth Commandment &middot; back to top</a></p>
-    <h2 id="church-society-title">Beyond the Home</h2>
+<section id={id} aria-labelledby={`${id}-title`}>
+  <SectionIntro id={id} title="Beyond the Home">
     <p class="framing">What a man learns at home he carries everywhere: a true filial spirit toward the Church and the Holy Father, and honest, responsible citizenship.</p>
-  </Movement>
+  </SectionIntro>
 
   <Movement class="movement--art">
     <Artwork id="masaccio-tribute-money" />

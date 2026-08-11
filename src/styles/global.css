@@ -97,7 +97,7 @@ a:hover {
   color: var(--bg);
 }
 
-/* Movement primitives (KTD3). Mobile first: normal stacked flow. */
+/* Movement primitives. Mobile first: normal stacked flow. */
 .movement {
   display: grid;
   justify-items: center;
