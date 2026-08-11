@@ -1,0 +1,65 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('quotes', id);
+if (!entry) {
+  throw new Error(`Quote entry not found: ${id}`);
+}
+const { text, source, ref, url } = entry.data;
+---
+
+<figure class="quote">
+  <blockquote>
+    <p>{text}</p>
+  </blockquote>
+  <figcaption>
+    &mdash; {source}, {url ? <a href={url}>{ref}</a> : ref}
+  </figcaption>
+</figure>
+
+<style>
+  .quote {
+    margin: 1.5rem 0;
+    display: grid;
+    justify-items: center;
+    gap: 1em;
+  }
+
+  blockquote {
+    margin: 0;
+    max-inline-size: 34ch;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  blockquote p {
+    margin: 0;
+    max-inline-size: none;
+    text-wrap: pretty;
+  }
+
+  figcaption {
+    font-size: 0.9rem;
+    font-style: normal;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+
+  /* Projection tier (KTD3): quotation text roughly twice the body scale. */
+  @media (min-width: 768px) {
+    blockquote {
+      font-size: clamp(1.9rem, 0.85rem + 1.7vw, 3.1rem);
+      line-height: 1.4;
+    }
+
+    figcaption {
+      font-size: clamp(1rem, 0.7rem + 0.5vw, 1.35rem);
+    }
+  }
+</style>

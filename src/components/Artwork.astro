@@ -1,0 +1,67 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('art', id);
+if (!entry) {
+  throw new Error(`Artwork entry not found: ${id}`);
+}
+const { title, image, alt, artist, year, museum } = entry.data;
+---
+
+<figure class="artwork">
+  <Image src={image} alt={alt} loading="eager" width={2560} widths={[960, 1600, 2560]} sizes="100vw" quality={75} />
+  <figcaption>
+    {artist && <span>{artist}, </span>}<cite>{title}</cite>{year && <span>, {year}</span>}{museum && <span> &middot; {museum}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .artwork {
+    margin: 0;
+    inline-size: 100%;
+  }
+
+  .artwork :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  figcaption {
+    padding: 0.75rem 1.25rem 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  cite {
+    font-style: italic;
+  }
+
+  /* Projection tier: the painting owns one full viewport, caption included. */
+  @media (min-width: 768px) {
+    .artwork {
+      block-size: 100vh;
+      block-size: 100svh;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .artwork :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+    }
+
+    figcaption {
+      padding-block: 0.9rem 1.3rem;
+      font-size: clamp(0.9rem, 0.7rem + 0.35vw, 1.15rem);
+    }
+  }
+</style>

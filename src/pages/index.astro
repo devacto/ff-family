@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Movement from '../components/Movement.astro';
+import Opening from '../components/sections/Opening.astro';
+import Family from '../components/sections/Family.astro';
+import Duties from '../components/sections/Duties.astro';
+import ChurchSociety from '../components/sections/ChurchSociety.astro';
+import Sacraments from '../components/sections/Sacraments.astro';
+
+const title = 'The Fourth Commandment & the Family';
+const description =
+  'A Faith Foundations talk on the fourth commandment and the family: what the family is, the duties of children and parents, and the sacraments as the family’s strength — in the Church’s own words, with classic paintings.';
+---
+
+<Base title={title} description={description}>
+  <main>
+    <Movement id="top">
+      <h1>The Fourth Commandment &amp; the Family</h1>
+      <p class="subtitle">Faith Foundations &middot; Honor your father and your mother</p>
+      <nav aria-label="Sections of the talk">
+        <a href="#opening">The Hinge of the Commandments</a><span aria-hidden="true"> &middot; </span><a
+          href="#family">What the Family Is</a><span aria-hidden="true"> &middot; </span><a href="#duties"
+          >Duties of Children and Parents</a><span aria-hidden="true"> &middot; </span><a
+          href="#church-society">Beyond the Home</a><span aria-hidden="true"> &middot; </span><a
+          href="#sacraments">Where the Family Draws Its Strength</a>
+      </nav>
+    </Movement>
+
+    <Opening />
+    <Family />
+    <Duties />
+    <ChurchSociety />
+    <Sacraments />
+  </main>
+</Base>
+
+<style>
+  .subtitle {
+    font-size: 1.1em;
+    color: var(--accent-ink);
+  }
+
+  nav {
+    margin-block-start: 2em;
+    max-inline-size: var(--measure);
+    font-size: 0.72em;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.35em;
+    color: inherit;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    color: var(--accent-ink);
+  }
+</style>
