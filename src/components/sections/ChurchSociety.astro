@@ -1,19 +1,22 @@
 ---
 import Movement from '../Movement.astro';
+import Quote from '../Quote.astro';
+import Artwork from '../Artwork.astro';
 ---
 
 <section id="church-society" aria-labelledby="church-society-title">
   <Movement>
     <p class="section-label"><a href="#top">The Fourth Commandment &middot; back to top</a></p>
     <h2 id="church-society-title">Beyond the Home</h2>
-    <p class="framing">A brief word on the wider commandment &mdash; the Church, teachers, and civil authority.</p>
+    <p class="framing">What a man learns at home he carries everywhere: a true filial spirit toward the Church and the Holy Father, and honest, responsible citizenship.</p>
+  </Movement>
+
+  <Movement class="movement--art">
+    <Artwork id="masaccio-tribute-money" />
   </Movement>
 
   <Movement>
-    <p>
-      The honor owed to father and mother reaches beyond the home, to all whom God gives
-      authority for our good &mdash; pastors, teachers, and those who govern.
-    </p>
+    <Quote id="matthew-22-21" />
     <p class="lead-next"><a href="#sacraments">Next &mdash; Where the Family Draws Its Strength</a></p>
   </Movement>
 </section>
