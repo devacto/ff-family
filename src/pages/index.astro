@@ -4,12 +4,13 @@ import Movement from '../components/Movement.astro';
 import Opening from '../components/sections/Opening.astro';
 import Family from '../components/sections/Family.astro';
 import Duties from '../components/sections/Duties.astro';
+import Prayer from '../components/sections/Prayer.astro';
 import ChurchSociety from '../components/sections/ChurchSociety.astro';
 import Sacraments from '../components/sections/Sacraments.astro';
 
 const title = 'The Fourth Commandment & the Family';
 const description =
-  'A Faith Foundations talk on the fourth commandment and the family: what the family is, the duties of children and parents, and the sacraments as the family’s strength — in the Church’s own words, with classic paintings.';
+  'A Faith Foundations talk on the fourth commandment and the family: what the family is, the duties of children and parents, the home as a school of prayer, and the sacraments as the family’s strength — in the Church’s own words, with classic paintings.';
 ---
 
 <Base title={title} description={description}>
@@ -21,6 +22,7 @@ const description =
         <a href="#opening">The Hinge of the Commandments</a><span aria-hidden="true"> &middot; </span><a
           href="#family">What the Family Is</a><span aria-hidden="true"> &middot; </span><a href="#duties"
           >Duties of Children and Parents</a><span aria-hidden="true"> &middot; </span><a
+          href="#prayer">A School of Prayer</a><span aria-hidden="true"> &middot; </span><a
           href="#church-society">Beyond the Home</a><span aria-hidden="true"> &middot; </span><a
           href="#sacraments">Where the Family Draws Its Strength</a>
       </nav>
@@ -29,6 +31,7 @@ const description =
     <Opening />
     <Family />
     <Duties />
+    <Prayer />
     <ChurchSociety />
     <Sacraments />
   </main>
